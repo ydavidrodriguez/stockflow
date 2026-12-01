@@ -1,14 +1,31 @@
-name: StockFlow CI
+name: Backend CI (.NET 10 + PostgreSQL)
 
 on:
   push:
     branches: [ main, develop ]
+    paths:
+      - 'StockFlow.Api/**'
+      - 'StockFlow.Application/**'
+      - 'StockFlow.Domain/**'
+      - 'StockFlow.Infrastructure/**'
+      - 'StockFlow.Tests/**'
+      - 'StockFlow.sln'
+      - '.github/workflows/backend-ci.yml'
   pull_request:
     branches: [ main, develop ]
+    paths:
+      - 'StockFlow.Api/**'
+      - 'StockFlow.Application/**'
+      - 'StockFlow.Domain/**'
+      - 'StockFlow.Infrastructure/**'
+      - 'StockFlow.Tests/**'
+      - 'StockFlow.sln'
+      - '.github/workflows/backend-ci.yml'
+  workflow_dispatch:
 
 jobs:
-  backend:
-    name: Backend (.NET 10 + PostgreSQL)
+  build-and-test:
+    name: Build, Test & Coverage (>= 90%)
     runs-on: ubuntu-latest
 
     services:
@@ -54,30 +71,3 @@ jobs:
           /p:ThresholdStat=total
           /p:Exclude="[*]StockFlow.Infrastructure.Migrations.*"
           /p:ExcludeByFile="**/obj/**/*.cs"
-
-  frontend:
-    name: Frontend (React + TypeScript + Vitest)
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: StockFlow.Web
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: 'npm'
-          cache-dependency-path: StockFlow.Web/package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Type-check & Production build
-        run: npm run build
-
-      - name: Unit tests & Coverage (>= 90%)
-        run: npm run test:coverage
