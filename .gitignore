@@ -1,0 +1,25 @@
+# .NET
+bin/
+obj/
+publish/
+TestResults/
+coverage.json
+coverage.*.xml
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Node / React
+node_modules/
+dist/
+coverage/
+.env
+.env.local
+
+# OS / IDE junk
+.DS_Store
+Thumbs.db
+Library/
+bin\\*
+
