@@ -3,24 +3,8 @@ name: Backend CI (.NET 10 + PostgreSQL)
 on:
   push:
     branches: [ main, develop ]
-    paths:
-      - 'StockFlow.Api/**'
-      - 'StockFlow.Application/**'
-      - 'StockFlow.Domain/**'
-      - 'StockFlow.Infrastructure/**'
-      - 'StockFlow.Tests/**'
-      - 'StockFlow.sln'
-      - '.github/workflows/backend-ci.yml'
   pull_request:
     branches: [ main, develop ]
-    paths:
-      - 'StockFlow.Api/**'
-      - 'StockFlow.Application/**'
-      - 'StockFlow.Domain/**'
-      - 'StockFlow.Infrastructure/**'
-      - 'StockFlow.Tests/**'
-      - 'StockFlow.sln'
-      - '.github/workflows/backend-ci.yml'
   workflow_dispatch:
 
 jobs:

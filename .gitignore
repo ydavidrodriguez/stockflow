@@ -10,7 +10,8 @@ coverage.*.xml
 *.user
 *.suo
 
-# Node / React
+# Node / React (separate git repository)
+StockFlow.Web/
 node_modules/
 dist/
 coverage/
